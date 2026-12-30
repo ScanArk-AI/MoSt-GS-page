@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MoSt-GS | Physics-Based Monocular Reconstruction of Motion and Internal Stress with Gaussian Splatting</title>
+  <meta name="description" content="MoSt-GS reconstructs motion, deformation, and internal stress from a moving monocular camera. Compare six sequences and interact with Gaussian digital twins in Isaac Sim.">
+  <meta name="theme-color" content="#ffffff">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="MoSt-GS">
+  <meta property="og:description" content="Physics-Based Monocular Reconstruction of Motion and Internal Stress with Gaussian Splatting">
+  <meta property="og:image:alt" content="A bread roll reconstructed as a Gaussian digital twin and squeezed by a simulated gripper.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="citation_title" content="MoSt-GS: Physics-Based Monocular Reconstruction of Motion and Internal Stress with Gaussian Splatting">
+  <meta name="citation_author" content="He, Chao">
+  <meta name="citation_author_institution" content="ScanArk, Shanghai">
+  <meta name="citation_author_institution" content="Soochow University">
+  <meta name="citation_author" content="Yu, Bruce X.B.">
+  <meta name="citation_author_institution" content="Zhejiang University">
+  <meta name="citation_author" content="Guo, YuHao">
+  <meta name="citation_author_institution" content="Soochow University">
+  <meta name="citation_author" content="Peng, Yun">
+  <meta name="citation_author_institution" content="ScanArk, Shanghai">
+  <meta name="citation_author_institution" content="Tongji University">
+  <meta name="citation_author" content="Liu, ChuangWei">
+  <meta name="citation_author_institution" content="ScanArk, Shanghai">
+  <meta name="citation_author_institution" content="Tongji University">
+  <meta name="citation_author" content="Lu, Bo">
+  <meta name="citation_author_institution" content="Soochow University">
+  <link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="arxiv.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body id="top">
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="mail" viewBox="0 0 18 14"><rect x="1" y="1" width="16" height="12" rx="1.4"/><path d="m1.5 2 7.5 6L16.5 2"/></symbol>
+    <symbol id="document" viewBox="0 0 24 24"><path d="M4 1h10l6 6v16H4zM14 1v7h6M8 12h8m-8 5h8"/></symbol>
+    <symbol id="brackets" viewBox="0 0 24 24"><path d="M6.5 5.5 1 12l5.5 6.5M17.5 5.5 23 12l-5.5 6.5m-3-16-5 19"/></symbol>
+    <symbol id="play" viewBox="0 0 24 24"><path d="M5 2.5 21 12 5 21.5Z" fill="currentColor"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="expand" viewBox="0 0 24 24"><path d="M3 9V3h6m6 0h6v6M3 15v6h6m6 0h6v-6"/></symbol>
+    <symbol id="shrink" viewBox="0 0 24 24"><path d="M9 3v6H3m18 0h-6V3M3 15h6v6m6 0v-6h6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M4.5 16A2 2 0 0 1 3 14V5a2 2 0 0 1 2-2h9a2 2 0 0 1 2 1.5"/></symbol>
+  </svg>
+  <header class="masthead">
+    <h1>
+      <span class="brand gradient">MoSt-GS</span>
+      <span class="paper-title"><span>Physics-Based Monocular Reconstruction of</span> <span><span class="gradient">Mo</span>tion and Internal <span class="gradient">St</span>ress with Gaussian Splatting</span></span>
+    </h1>
+    <p class="preprint"><em>Preprint</em></p>
+    <ul class="authors" aria-label="Authors">
+      <li>Chao He<sup>1,2</sup></li>
+      <li>Bruce X.B. Yu<sup>3</sup></li>
+      <li>YuHao Guo<sup>2</sup></li>
+      <li>Yun Peng<sup>1,4</sup></li>
+      <li>ChuangWei Liu<sup>1,4</sup><span class="corresponding" title="Corresponding author"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg><span class="sr">Corresponding author</span></span></li>
+      <li>Bo Lu<sup>2</sup><span class="corresponding" title="Corresponding author"><svg class="icon" aria-hidden="true"><use href="#mail"/></svg><span class="sr">Corresponding author</span></span></li>
+    </ul>
+    <ul class="affiliations" aria-label="Affiliations">
+      <li><sup>1</sup>ScanArk, Shanghai</li>
+      <li><sup>2</sup>Soochow University</li>
+      <li><sup>3</sup>Zhejiang University</li>
+      <li><sup>4</sup>Tongji University</li>
+    </ul>
+    <div class="logos" aria-hidden="true">
+      <span class="brand-logo"><img class="scanark" src="assets/logos/scanark.png" alt="" width="720" height="186"></span>
+      <span><img class="soochow" src="assets/logos/soochow.png" alt="" width="430" height="430"></span>
+      <span><img class="zhejiang" src="assets/logos/zhejiang.png" alt="" width="318" height="253"></span>
+      <span><img src="assets/logos/tongji.png" alt="" width="140" height="140"></span>
+    </div>
+    <nav aria-label="Project materials" class="resources">
+      <a class="pill" data-paper role="link" aria-disabled="true" title="arXiv link coming soon"><svg class="icon" aria-hidden="true"><use href="#document"/></svg>Paper</a>
+      <button class="pill" type="button" data-dialog="code" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#brackets"/></svg>Code</button>
+    </nav>
+  </header>
+  <main>
+    <figure class="hero">
+      <img class="art" width="2172" height="724" fetchpriority="high" alt="Illustration showing a falling bread roll from a single camera, its Gaussian digital twin, and a simulated gripper deforming it. Color shows the stress response." src="assets/images/hero-2172.webp" srcset="assets/images/hero-960.webp 960w, assets/images/hero-1536.webp 1536w, assets/images/hero-2172.webp 2172w" sizes="(max-width: 720px) 100vw, (max-width: 1440px) 90vw, 1296px">
+      <figcaption>
+        <div>
+          <h3><svg class="icon camera" viewBox="0 0 30 30" aria-hidden="true"><rect x="2" y="7" width="18.5" height="15" rx="2.4"/><path d="m21 11 7-3v13l-7-3"/><circle cx="7" cy="12" r="1.6" fill="currentColor" stroke="none"/></svg>Monocular video</h3>
+          <p>We use the observed impact to refine the initial shape and velocity.</p>
+        </div>
+        <div>
+          <h3><img class="icon twin" alt="" src="assets/mark.svg" width="34" height="34">Gaussian digital twin</h3>
+          <p>Differentiable physics gives the twin realistic motion and deformation.</p>
+        </div>
+        <div>
+          <h3><svg class="icon gripper" viewBox="0 0 30 30" aria-hidden="true"><path d="M15 3v4M3 20v-10q0-3 3-3h18q3 0 3 3v10m-24-1 3 4m21-4-3 4"/><g stroke="none" opacity=".9"><ellipse fill="#473975" cx="15" cy="20" rx="2.8" ry="6.5"/><ellipse fill="#16778b" cx="15" cy="20" rx="4.6" ry="4.5"/><ellipse fill="#5ac281" cx="15" cy="20" rx="6.4" ry="2.5"/></g></svg>Interaction in Isaac Sim</h3>
+          <p>We compute internal stress as a simulated gripper squeezes the roll.</p>
+        </div>
+      </figcaption>
+    </figure>
+    <section class="abstract band" id="abstract">
+      <h2>Abstract</h2>
+      <p class="prose">Recovering 3D motion, deformation, and internal stress from a single moving camera requires estimating the object’s initial geometry. Without simultaneous multi-view constraints, hidden surfaces and object thickness remain uncertain. Although camera motion reveals additional surfaces, ongoing deformation makes their initial positions difficult to infer. Such geometric uncertainty can distort contact dynamics and internal stress. Our key insight is that dynamic deformation itself provides evidence about the initial geometry. We present <strong class="gradient">MoSt-GS</strong>, which leverages differentiable physics to jointly refine initial geometry, velocity, and appearance from observations across time. We bind visual Gaussians to independently sampled volumetric material points in reference space and introduce adaptive resampling to accommodate geometric corrections. The same deformation gradients drive Gaussian transport and determine internal stress through the constitutive law without stress supervision. Experiments demonstrate that <strong class="gradient">MoSt-GS</strong> achieves state-of-the-art performance in rendering quality, stress recovery, and geometric accuracy on our benchmark. Furthermore, the reconstructed objects can serve as physically interactive digital twins, supporting novel robotic interactions in Isaac Sim without additional fitting.</p>
+    </section>
+    <section class="method band tinted" id="method">
+      <h2>Method</h2>
+      <p class="prose"><strong class="gradient">MoSt-GS</strong> uses the differentiable material point method (MPM) to simulate contact and deformation. We backpropagate gradients from the video reconstruction loss through MPM to jointly optimize the visual Gaussians, initial shape, and initial velocity. When density or volume drift persists, we adaptively resample the material domain with PBS and rebind the Gaussians.</p>
+      <a class="pipeline" href="assets/images/method.png" aria-label="Enlarge the MoSt-GS method diagram" aria-haspopup="dialog" data-dialog="enlarged">
+        <img loading="lazy" width="3200" height="1550" src="assets/images/method.png" alt="Visual Gaussians bind to volume samples in reference space. Differentiable MPM propagates the motion and stress. Gradients update the initial state and appearance, with adaptive PBS resampling.">
+      </a>
+    </section>
+    <section class="results band" id="results">
+      <h2>Results</h2>
+      <dl class="metrics">
+        <div><dt>Foreground PSNR</dt><dd>+6.43 dB</dd></div>
+        <div><dt>Depth RMSE</dt><dd>−90.3%</dd></div>
+        <div><dt>Stress correlation</dt><dd>0.939</dd></div>
+        <div><dt>Silhouette IoU</dt><dd>+12.87 pp</dd></div>
+      </dl>
+      <div id="videos">
+        <div class="sequences" role="tablist" aria-label="Select a video sequence">
+          <button type="button" id="tab-fan-loaf" data-sequence="fan-loaf" data-maximum="120" role="tab" aria-controls="comparison" aria-selected="true" tabindex="0">
+            <img loading="lazy" alt="" src="assets/images/fan-loaf.webp" width="114" height="81">
+            <strong>Fan Loaf</strong><small>Side throw</small>
+          </button>
+          <button type="button" id="tab-split-roll" data-sequence="split-roll" data-maximum="50" role="tab" aria-controls="comparison" aria-selected="false" tabindex="-1">
+            <img loading="lazy" alt="" src="assets/images/split-roll.webp" width="114" height="81">
+            <strong>Split Roll</strong><small>Vertical drop</small>
+          </button>
+          <button type="button" id="tab-box-loaf" data-sequence="box-loaf" data-maximum="230" role="tab" aria-controls="comparison" aria-selected="false" tabindex="-1">
+            <img loading="lazy" alt="" src="assets/images/box-loaf.webp" width="114" height="81">
+            <strong>Box Loaf</strong><small>Side throw</small>
+          </button>
+          <button type="button" id="tab-eraser" data-sequence="eraser" data-maximum="2440" role="tab" aria-controls="comparison" aria-selected="false" tabindex="-1">
+            <img loading="lazy" alt="" src="assets/images/eraser.webp" width="114" height="81">
+            <strong>Eraser</strong>
+          </button>
+          <button type="button" id="tab-banana" data-sequence="banana" data-maximum="1025" role="tab" aria-controls="comparison" aria-selected="false" tabindex="-1">
+            <img loading="lazy" alt="" src="assets/images/banana.webp" width="114" height="81">
+            <strong>Banana</strong>
+          </button>
+          <button type="button" id="tab-carrot" data-sequence="carrot" data-maximum="5041" role="tab" aria-controls="comparison" aria-selected="false" tabindex="-1">
+            <img loading="lazy" alt="" src="assets/images/carrot.webp" width="114" height="81">
+            <strong>Carrot</strong>
+          </button>
+        </div>
+        <div id="comparison" role="tabpanel" aria-labelledby="tab-fan-loaf" tabindex="0">
+          <div class="player comparison-player" data-player="comparison">
+            <div class="matrix">
+              <div class="methods"><strong>Reference</strong><strong>MonoPhysics</strong><strong class="gradient">MoSt-GS</strong></div>
+              <div class="quantities"><strong>RGB</strong><strong>Scaled stress</strong><strong>Silhouette</strong><strong>RGB error</strong></div>
+              <div class="composite">
+                <video id="compare" width="1530" height="1256" controls muted playsinline loop preload="none" poster="assets/images/fan-loaf-poster.webp" aria-label="Fan Loaf, side throw. Reference, MonoPhysics and MoSt-GS compared at the same time.">
+                  <source src="assets/video/fan-loaf.mp4" type="video/mp4">
+                  <source src="assets/video/fan-loaf.webm" type="video/webm">
+                </video>
+                <button class="legend" type="button" data-dialog="color-key" aria-haspopup="dialog" aria-label="Enlarge reference stress and RGB error scales"></button>
+              </div>
+            </div>
+            <div class="transport" hidden>
+              <button type="button" class="toggle" aria-label="Play"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
+              <span class="time"><span>0.708</span> / 0.800 s</span>
+              <input type="range" aria-label="Simulation time" min="0" max="96" step="1" value="85">
+              <button type="button" class="speed" aria-label="Playback speed, one quarter real time" title="Change playback speed">¼×</button>
+              <button type="button" class="fullscreen" aria-label="Enter fullscreen"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+            </div>
+            <p class="video-error" hidden>Unable to load the video. <a href="assets/video/fan-loaf.mp4" download>Download MP4</a></p>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="robots band tinted" id="robot-interaction">
+      <h2>Robot Interaction</h2>
+      <p class="prose"><strong class="gradient">MoSt-GS</strong> reconstructs a digital twin from a single drop. Without further fitting, the twin responds to new gripper actions in Isaac Sim.</p>
+      <div class="demos">
+        <figure>
+          <figcaption>Press and Squeeze</figcaption>
+          <div class="player robot-player" data-player="press-squeeze">
+            <video width="1440" height="960" controls muted playsinline loop preload="none" poster="assets/images/press-squeeze-poster.webp" aria-label="A simulated gripper presses and squeezes the reconstructed roll.">
+              <source src="assets/video/press-squeeze.mp4" type="video/mp4">
+              <source src="assets/video/press-squeeze.webm" type="video/webm">
+            </video>
+            <div class="transport" hidden>
+              <button type="button" class="toggle" aria-label="Play"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
+              <span class="time"><span>0:00</span> / 0:09</span>
+              <input type="range" aria-label="Video time" min="0" max="269" step="1" value="0">
+              
+              <button type="button" class="fullscreen" aria-label="Enter fullscreen"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+            </div>
+            <p class="video-error" hidden>Unable to load the video. <a href="assets/video/press-squeeze.mp4" download>Download MP4</a></p>
+          </div>
+        </figure>
+        <figure>
+          <figcaption>Pick and Place</figcaption>
+          <div class="player robot-player" data-player="pick-place">
+            <video width="1440" height="960" controls muted playsinline loop preload="none" poster="assets/images/pick-place-poster.webp" aria-label="A simulated robot picks up the reconstructed roll, transports it, and sets it down.">
+              <source src="assets/video/pick-place.mp4" type="video/mp4">
+              <source src="assets/video/pick-place.webm" type="video/webm">
+            </video>
+            <div class="transport" hidden>
+              <button type="button" class="toggle" aria-label="Play"><svg class="icon" aria-hidden="true"><use href="#play"/></svg></button>
+              <span class="time"><span>0:00</span> / 0:09</span>
+              <input type="range" aria-label="Video time" min="0" max="269" step="1" value="0">
+              
+              <button type="button" class="fullscreen" aria-label="Enter fullscreen"><svg class="icon" aria-hidden="true"><use href="#expand"/></svg></button>
+            </div>
+            <p class="video-error" hidden>Unable to load the video. <a href="assets/video/pick-place.mp4" download>Download MP4</a></p>
+          </div>
+        </figure>
+      </div>
+    </section>
+  </main>
+  <footer>
+    <a class="foot-brand" href="#top"><img class="icon" src="assets/mark.svg" alt="" width="34" height="34"><strong class="gradient">MoSt-GS</strong></a>
+    <button type="button" data-dialog="citation" aria-haspopup="dialog">BibTeX</button>
+    <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+  </footer>
+  <dialog id="color-key" aria-label="Color scales">
+    <button class="dismiss" type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <img width="434" height="298" loading="lazy" src="assets/images/fan-loaf-scale.png" alt="Reference stress from 0 to 120 kPa. RGB MAE from 0 to 1.">
+  </dialog>
+  <dialog id="code" aria-labelledby="code-title">
+    <button class="dismiss" type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <h2 id="code-title">Research code</h2>
+    <p>The MoSt-GS implementation is currently private.</p>
+    <a class="pill" data-paper role="link" aria-disabled="true" title="arXiv link coming soon"><svg class="icon" aria-hidden="true"><use href="#document"/></svg>Read paper</a>
+  </dialog>
+  <dialog id="enlarged" aria-label="Method diagram">
+    <button class="dismiss" type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <div class="pan" tabindex="0"><button type="button" aria-label="Zoom in" id="zoom"><img alt="MoSt-GS method" width="3200" height="1550" loading="lazy" src="assets/images/method.png"></button></div>
+  </dialog>
+  <dialog id="citation" aria-labelledby="cite-title">
+    <button class="dismiss" type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
+    <h2 id="cite-title">BibTeX</h2>
+    <pre><code>@misc{heMostGS,
+  title  = {{MoSt-GS}: Physics-Based Monocular Reconstruction of Motion and Internal Stress with Gaussian Splatting},
+  author = {He, Chao and Yu, Bruce X.B. and Guo, YuHao and Peng, Yun and Liu, ChuangWei and Lu, Bo},
+  note   = {Preprint},
+  url    = {https://hansello218.github.io/MoSt-GS-page/}
+}</code></pre>
+    <div class="cite-actions"><button type="button" id="copy-bib" class="pill"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy BibTeX</span></button><a href="paper/MoSt-GS.bib" download>Download .bib</a></div>
+  </dialog>
+</body>
+</html>
