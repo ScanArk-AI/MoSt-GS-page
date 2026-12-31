@@ -2,27 +2,12 @@
 
 const $ = (selector, parent = document) => parent.querySelector(selector);
 const all = (selector, parent = document) => Array.from(parent.querySelectorAll(selector));
-// Both paper links use the same release setting. Leave them inactive until publication.
-function setPaperLinks(url) {
-  if (!url) return;
-  try {
-    const target = new URL(url);
-    if (target.protocol !== 'https:' || !['arxiv.org','www.arxiv.org'].includes(target.hostname)
-        || !/^\/(abs|pdf)\/.+/.test(target.pathname)) return;
-    for (const link of all('[data-paper]')) {
-      link.href = target.href;
-      link.target = '_blank';
-      link.rel = 'noopener noreferrer';
-      link.removeAttribute('aria-disabled');
-      link.removeAttribute('title');
-    }
-    const citation = document.createElement('meta');
-    citation.name = 'citation_pdf_url';
-    citation.content = target.href.replace('/abs/', '/pdf/');
-    document.head.append(citation);
-  } catch { /* An incomplete release setting must not affect the demos. */ }
+
+const paperUrl = window.MOST_GS_ARXIV?.trim();
+if (paperUrl?.startsWith('https://arxiv.org/abs/')) {
+  $('[data-paper]').href = paperUrl;
 }
-setPaperLinks(window.MOST_GS_ARXIV?.trim());
+
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const players = [];
 const autoPlayOK = () => !reducedMotion.matches && !navigator.connection?.saveData;

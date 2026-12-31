@@ -316,5 +316,3 @@ dialog .dismiss:hover {background:#eef2f5}
   .comparison-player:is(:fullscreen,.immersive) .matrix {grid-template-columns:4.125rem minmax(0,1fr)}
   .comparison-player:is(:fullscreen,.immersive) .quantities {padding-right:0}
 }
-
-.pill[data-paper][aria-disabled="true"]{background:#525357;color:#fff;cursor:default;transform:none}

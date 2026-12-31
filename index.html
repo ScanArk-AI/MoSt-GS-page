@@ -6,7 +6,9 @@
   <title>MoSt-GS | Physics-Based Monocular Reconstruction of Motion and Internal Stress with Gaussian Splatting</title>
   <meta name="description" content="MoSt-GS reconstructs motion, deformation, and internal stress from a moving monocular camera. Compare six sequences and interact with Gaussian digital twins in Isaac Sim.">
   <meta name="theme-color" content="#ffffff">
+  <link rel="canonical" href="https://scanark-ai.github.io/MoSt-GS-page/">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://scanark-ai.github.io/MoSt-GS-page/">
   <meta property="og:title" content="MoSt-GS">
   <meta property="og:description" content="Physics-Based Monocular Reconstruction of Motion and Internal Stress with Gaussian Splatting">
   <meta property="og:image:alt" content="A bread roll reconstructed as a Gaussian digital twin and squeezed by a simulated gripper.">
@@ -27,6 +29,9 @@
   <meta name="citation_author_institution" content="Tongji University">
   <meta name="citation_author" content="Lu, Bo">
   <meta name="citation_author_institution" content="Soochow University">
+  <meta name="citation_arxiv_id" content="2612.47768">
+  <meta name="citation_pdf_url" content="https://arxiv.org/pdf/2612.47768">
+  <meta name="citation_doi" content="10.48550/arXiv.2612.47768">
   <link rel="icon" type="image/png" href="assets/favicon.png">
   <link rel="stylesheet" href="assets/site.css">
   <script defer src="arxiv.js"></script>
@@ -71,8 +76,8 @@
       <span><img src="assets/logos/tongji.png" alt="" width="140" height="140"></span>
     </div>
     <nav aria-label="Project materials" class="resources">
-      <a class="pill" data-paper role="link" aria-disabled="true" title="arXiv link coming soon"><svg class="icon" aria-hidden="true"><use href="#document"/></svg>Paper</a>
-      <button class="pill" type="button" data-dialog="code" aria-haspopup="dialog"><svg class="icon" aria-hidden="true"><use href="#brackets"/></svg>Code</button>
+      <a class="pill" data-paper href="https://arxiv.org/abs/2612.47768" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#document"/></svg>Paper</a>
+      <a class="pill" href="https://github.com/ScanArk-AI/MoSt-GS" target="_blank" rel="noopener noreferrer"><svg class="icon" aria-hidden="true"><use href="#brackets"/></svg>Code</a>
     </nav>
   </header>
   <main>
@@ -214,12 +219,6 @@
     <button class="dismiss" type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
     <img width="434" height="298" loading="lazy" src="assets/images/fan-loaf-scale.png" alt="Reference stress from 0 to 120 kPa. RGB MAE from 0 to 1.">
   </dialog>
-  <dialog id="code" aria-labelledby="code-title">
-    <button class="dismiss" type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
-    <h2 id="code-title">Research code</h2>
-    <p>The MoSt-GS implementation is currently private.</p>
-    <a class="pill" data-paper role="link" aria-disabled="true" title="arXiv link coming soon"><svg class="icon" aria-hidden="true"><use href="#document"/></svg>Read paper</a>
-  </dialog>
   <dialog id="enlarged" aria-label="Method diagram">
     <button class="dismiss" type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
     <div class="pan" tabindex="0"><button type="button" aria-label="Zoom in" id="zoom"><img alt="MoSt-GS method" width="3200" height="1550" loading="lazy" src="assets/images/method.png"></button></div>
@@ -227,12 +226,17 @@
   <dialog id="citation" aria-labelledby="cite-title">
     <button class="dismiss" type="button" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="#close"/></svg></button>
     <h2 id="cite-title">BibTeX</h2>
-    <pre><code>@misc{heMostGS,
-  title  = {{MoSt-GS}: Physics-Based Monocular Reconstruction of Motion and Internal Stress with Gaussian Splatting},
+    <pre><code>@misc{he2026mostgs,
+  title = {{MoSt-GS}: Physics-Based Monocular Reconstruction of Motion and Internal Stress with Gaussian Splatting},
   author = {He, Chao and Yu, Bruce X.B. and Guo, YuHao and Peng, Yun and Liu, ChuangWei and Lu, Bo},
-  note   = {Preprint},
-  url    = {https://hansello218.github.io/MoSt-GS-page/}
-}</code></pre>
+  year = {2026},
+  eprint = {2612.47768},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.CV},
+  doi = {10.48550/arXiv.2612.47768},
+  url = {https://arxiv.org/abs/2612.47768}
+}
+</code></pre>
     <div class="cite-actions"><button type="button" id="copy-bib" class="pill"><svg class="icon" aria-hidden="true"><use href="#copy"/></svg><span aria-live="polite">Copy BibTeX</span></button><a href="paper/MoSt-GS.bib" download>Download .bib</a></div>
   </dialog>
 </body>

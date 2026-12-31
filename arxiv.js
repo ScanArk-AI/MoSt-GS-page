@@ -1,2 +1,1 @@
-// Paste the paper’s https://arxiv.org/abs/ URL between the quotes.
-window.MOST_GS_ARXIV = "";
+window.MOST_GS_ARXIV = "https://arxiv.org/abs/2612.47768";
